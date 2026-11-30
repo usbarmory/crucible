@@ -34,6 +34,9 @@ type Config struct {
 	output string
 	table  string
 
+	length int
+	expiry int
+
 	srk1 string
 	srk2 string
 	srk3 string
@@ -155,6 +158,8 @@ const usage = `Usage: habtool [OPTIONS]
   -z <backend> "file" (default) or "gcp"
 
 SRK CA creation options:
+  -l <length>         key length (bits)
+  -d <days>           key expiry (days)
   -C <output path>    SRK private key in PEM format
   -c <output path>    SRK public  key in PEM format
 
@@ -162,6 +167,7 @@ CSF/IMG certificates creation options:
   -C <input path>     SRK private key in PEM format
   -c <input path>     SRK public  key in PEM format
 
+  -l <length>         key length
   -A <output path>    CSF private key in PEM format
   -a <output path>    CSF public  key in PEM format
   -B <output path>    IMG private key in PEM format
@@ -214,6 +220,9 @@ func init() {
 	flag.StringVar(&conf.output, "o", "", "output")
 	flag.StringVar(&conf.table, "t", "SRK_1_2_3_4_table.bin", "SRK table")
 
+	flag.IntVar(&conf.length, "l", hab.DEFAULT_KEY_LENGTH, "key length (bits)")
+	flag.IntVar(&conf.expiry, "d", hab.DEFAULT_KEY_EXPIRY, "key expiry (days)")
+
 	flag.StringVar(&conf.srk1, "1", "", "SRK public key 1 ('file': PEM format, 'gcp': resource ID)")
 	flag.StringVar(&conf.srk2, "2", "", "SRK public key 2 ('file': PEM format, 'gcp': resource ID)")
 	flag.StringVar(&conf.srk3, "3", "", "SRK public key 3 ('file': PEM format, 'gcp': resource ID)")
@@ -226,7 +235,7 @@ func init() {
 	flag.StringVar(&conf.imgKey, "B", "", "IMG private key ('file': PEM format, 'gcp': resource ID)")
 	flag.StringVar(&conf.imgCrt, "b", "", "IMG public  key ('file': PEM format, 'gcp': resource ID)")
 
-	flag.IntVar(&conf.index, "x", 1, "Index for SRK key")
+	flag.IntVar(&conf.index, "x", 2, "Index for SRK key")
 	flag.StringVar(&conf.engine, "e", "0xff", "Crypto engine (e.g. 0x1b for HAB_ENG_DCP)")
 	flag.StringVar(&conf.backend, "z", "file", "Backend to use for signing & SRK table generation: 'file' for local PEM files, 'gcp' for Google Cloud resource IDs")
 
@@ -337,14 +346,14 @@ func genCerts() (err error) {
 	}
 
 	log.Printf("generating and signing CSF keypair")
-	_, _, CSFKeyPEMBlock, CSFCertPEMBlock, err := hab.NewCertificate("CSF", hab.DEFAULT_KEY_LENGTH, hab.DEFAULT_KEY_EXPIRY, ca, signingKey)
+	_, _, CSFKeyPEMBlock, CSFCertPEMBlock, err := hab.NewCertificate("CSF", conf.length, conf.expiry, ca, signingKey)
 
 	if err != nil {
 		return
 	}
 
 	log.Printf("generating and signing IMG keypair")
-	_, _, IMGKeyPEMBlock, IMGCertPEMBlock, err := hab.NewCertificate("IMG", hab.DEFAULT_KEY_LENGTH, hab.DEFAULT_KEY_EXPIRY, ca, signingKey)
+	_, _, IMGKeyPEMBlock, IMGCertPEMBlock, err := hab.NewCertificate("IMG", conf.length, conf.expiry, ca, signingKey)
 
 	if err != nil {
 		return
@@ -363,7 +372,7 @@ func genCerts() (err error) {
 
 func genCA() (err error) {
 	log.Printf("generating SRK certification authority")
-	SRKKeyPEMBlock, SRKCertPEMBlock, err := hab.NewCA(hab.DEFAULT_KEY_LENGTH, hab.DEFAULT_KEY_EXPIRY)
+	SRKKeyPEMBlock, SRKCertPEMBlock, err := hab.NewCA(conf.length, conf.expiry)
 
 	if err != nil {
 		return

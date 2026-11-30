@@ -79,10 +79,14 @@ Usage: habtool [OPTIONS]
   -z <crypto backend> "file" (default) or "gcp"
 
 SRK CA creation options:
+  -l <length>         key length (bits)
+  -d <days>           key expiry (days)
   -C <output path>    SRK private key in PEM format
   -c <output path>    SRK public  key in PEM format
 
 CSF/IMG certificates creation options:
+  -l <length>         key length (bits)
+  -d <days>           key expiry (days)
   -C <input path>     SRK private key in PEM format
   -c <input path>     SRK public  key in PEM format
 

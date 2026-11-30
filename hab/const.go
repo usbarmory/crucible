@@ -8,7 +8,7 @@
 
 package hab
 
-// DEFAULT_KEY_LENGTH defines the default key length in bytes for generated HAB
+// DEFAULT_KEY_LENGTH defines the default key length in bits for generated HAB
 // PKI certificates.
 const DEFAULT_KEY_LENGTH = 2048
 
