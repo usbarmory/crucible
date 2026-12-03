@@ -10,7 +10,7 @@ package hab
 
 // DEFAULT_KEY_LENGTH defines the default key length in bits for generated HAB
 // PKI certificates.
-const DEFAULT_KEY_LENGTH = 2048
+const DEFAULT_KEY_LENGTH = 4096
 
 // DEFAULT_KEY_EXPIRY defines the default key expiry in days for generated HAB
 // PKI certificates, note that Secure Boot devices ignore any expiration value.
