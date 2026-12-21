@@ -282,7 +282,7 @@ registers:
         offset: 13
         len: 1
       BT_LPB:
-        offset: 15
+        offset: 14
         len: 2
       WDOG_TIMEOUT_SELECT:
         offset: 16
