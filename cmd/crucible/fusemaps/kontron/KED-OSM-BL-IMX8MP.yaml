@@ -14,8 +14,8 @@ reference: 0
 driver: nvmem-imx-ocotp
 bank_size: 4
 
-# Kontron Electronics GmbH modules and boards (OSM-S/BL/AL/DL i.MX6UL) are
-# shipped with UIDs for module and board in the GP1/GP2 registers.
+# Kontron Electronics GmbH modules and boards are shipped with UIDs for module
+# and board in the GP1/GP2 registers.
 
 registers:
   OCOTP_GP10:
