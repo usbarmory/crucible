@@ -95,6 +95,9 @@ registers:
     bank: 1
     word: 0
     fuses:
+      TEMP_GRADE:
+        offset: 5
+        len: 2
       SPEED_GRADING:
         offset: 8
         len: 6
@@ -104,6 +107,9 @@ registers:
       SEC_CONFIG[0]:
         offset: 17
         len: 1
+      CORE_DISABLE:
+        offset: 18
+        len: 2
       M7_DISABLE:
         offset: 21
         len: 1
@@ -597,6 +603,62 @@ registers:
       GP2[63:32]:
         offset: 0
         len: 32
+
+  OCOTP_TMU0:
+    bank: 38
+    word: 1
+    fuses:
+      TMU_BUF_VERF_SEL:
+        offset: 6
+        len: 2
+      TMU_BUF_SLOP_SEL:
+        offset: 8
+        len: 4
+      TMU_BJT_CUR:
+        offset: 12
+        len: 4
+      TMU_BGR:
+        offset: 16
+        len: 4
+      TMU_VLSB:
+        offset: 20
+        len: 4
+
+  OCOTP_TMU1:
+    bank: 38
+    word: 2
+    fuses:
+      TMU_TCA40_0:
+        offset: 16
+        len: 12
+      TMU_TCA25_0[3:0]:
+        offset: 28
+        len: 4
+
+  OCOTP_TMU2:
+    bank: 38
+    word: 3
+    fuses:
+      TMU_TCA25_0[11:4]:
+        offset: 0
+        len: 8
+      TMU_TCA105_0:
+        offset: 8
+        len: 12
+      TMU_TCA40_1:
+        offset: 20
+        len: 12
+
+  OCOTP_TMU3:
+    bank: 39
+    word: 0
+    fuses:
+      TMU_TCA25_1:
+        offset: 0
+        len: 12
+      TMU_TCA105_1:
+        offset: 12
+        len: 12
 
   OCOTP_UNIQUE_ID[95:64]:
     bank: 40

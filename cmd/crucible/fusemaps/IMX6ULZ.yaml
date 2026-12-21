@@ -415,6 +415,11 @@ registers:
   OCOTP_MEM0:
     bank: 1
     word: 0
+    fuses:
+      TEMP_GRADE:
+        offset: 6
+        len: 2
+
   OCOTP_MEM1:
     bank: 1
     word: 1
